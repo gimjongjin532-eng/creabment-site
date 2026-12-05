@@ -47,10 +47,10 @@ img { max-width: 100%; display: block; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
 .logo-mark {
   width: 34px; height: 34px; border-radius: 50%;
-  background: var(--brand); color: #fff;
+  background: var(--ink); color: #fff;
   display: grid; place-items: center;
-  font-size: 9px; font-weight: 900; line-height: 1; text-align: center; letter-spacing: -.02em;
 }
+.logo-mark svg { width: 100%; height: 100%; display: block; }
 .nav { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
 .nav a:hover { color: var(--ink); }
 .btn {
