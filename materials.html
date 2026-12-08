@@ -2,68 +2,139 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>자료실 · 크리브먼트</title>
 <meta name="description" content="복사해서 바로 쓰는 AI 활용 프롬프트 자료 모음.">
-<link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+:root { --black:#000; --ink:#111; --paper:#fff; --soft:#f5f4f2; --line:#e7e5e1; --muted:#6b6b6b; --red:#f21d24; --dline:rgba(255,255,255,.12); --dmuted:#a3a3a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--soft); color:var(--ink); font-family:"SUIT Variable","SUIT",system-ui,sans-serif; word-break:keep-all; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+img { display:block; max-width:100%; height:auto; }
+.wrap { width:min(1160px, calc(100% - 48px)); margin-inline:auto; }
+
+.btn { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:999px; font-weight:700; font-size:1rem; border:1px solid transparent; transition:transform .2s, background .2s; }
+.btn:hover { transform:translateY(-2px); }
+.btn:active { transform:scale(.97); }
+.btn--red { background:var(--red); color:#fff; box-shadow:0 12px 28px -14px var(--red); }
+.btn--red:hover { background:#d9151b; }
+.btn--white { background:#fff; color:#000; }
+.btn--white:hover { background:#ececec; }
+.btn--line { border-color:var(--dline); color:#fff; background:rgba(255,255,255,.05); }
+.btn--line:hover { background:rgba(255,255,255,.12); }
+.btn--sm { padding:9px 18px; font-size:.88rem; }
+
+.nav { position:sticky; top:0; z-index:30; background:rgba(0,0,0,.86); backdrop-filter:blur(14px); border-bottom:1px solid var(--dline); color:#fff; }
+.nav .wrap { display:flex; align-items:center; justify-content:space-between; height:66px; gap:24px; }
+.nav__logo img { height:17px; width:auto; }
+.nav__menu { display:flex; gap:34px; font-size:.95rem; font-weight:600; color:#d8d8d8; }
+.nav__menu a { position:relative; padding:6px 0; }
+.nav__menu a::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+.nav__menu a:hover, .nav__menu a.on { color:#fff; }
+.nav__menu a:hover::after, .nav__menu a.on::after { transform:scaleX(1); }
+
+.top { background:radial-gradient(80% 140% at 50% 0%, #2a0607 0%, #000 62%); color:#fff; padding:96px 0 88px; }
+.eyebrow { display:block; margin-bottom:14px; color:var(--red); font-weight:800; font-size:.86rem; letter-spacing:.08em; }
+.top h1 { margin:0; font-size:clamp(2rem, 5vw, 3.8rem); line-height:1.2; letter-spacing:-.045em; font-weight:800; text-wrap:balance; }
+.top p { margin:18px 0 0; color:var(--dmuted); font-size:clamp(1rem, 1.4vw, 1.14rem); line-height:1.7; }
+.top p b { color:#fff; }
+
+.list { padding:72px 0 110px; }
+.grid3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
+.mc { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden; transition:transform .25s, box-shadow .25s; }
+a.mc:hover { transform:translateY(-4px); box-shadow:0 26px 50px -30px rgba(0,0,0,.4); }
+.mc__cover { aspect-ratio:16/11; padding:22px; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(135deg,#f21d24,#ff5a3c); color:#fff; font-weight:800; font-size:1.5rem; line-height:1.25; letter-spacing:-.03em; }
+.mc__cover small { font-size:.8rem; opacity:.9; letter-spacing:0; }
+.mc__cover.gray { background:linear-gradient(135deg,#1f2126,#3a3e47); color:#d0d0d0; }
+.mc__body { padding:18px 22px 24px; }
+.mc__tag { font-size:.76rem; font-weight:800; color:var(--red); }
+.mc__tag.gray { color:var(--muted); }
+.mc__body h3 { margin:8px 0 6px; font-size:1.06rem; letter-spacing:-.02em; }
+.mc__body p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.6; }
+
+.end { background:#000; color:#fff; padding:110px 0 100px; text-align:center; }
+.end h2 { margin:0; font-size:clamp(1.7rem, 4vw, 3rem); line-height:1.25; letter-spacing:-.04em; text-wrap:balance; }
+.end p { margin:16px 0 0; color:var(--dmuted); }
+.end__row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+footer { background:#000; color:var(--dmuted); border-top:1px solid var(--dline); padding:32px 0 44px; font-size:.86rem; }
+footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+footer nav { display:flex; gap:20px; }
+footer a:hover { color:#fff; }
+
+@media (max-width: 900px) {
+  .nav__menu { display:none; }
+  .grid3 { grid-template-columns:minmax(0,1fr); }
+  .top { padding:64px 0 60px; }
+  .list { padding:48px 0 80px; }
+  .end { padding:84px 0 76px; }
+}
+</style>
 </head>
 <body>
 
-<header class="site-header">
+<header class="nav">
   <div class="wrap">
-    <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M280.4 132.5 A105 105 0 1 0 280.4 267.5" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="304" cy="200" r="24" fill="#F0472A"/></svg></span>크리브먼트</a>
-    <nav class="nav">
-      <a href="materials.html" style="color:var(--ink)">자료실</a>
-      <a class="hide-sm" href="index.html#service">대행</a>
-      <a class="btn btn-brand btn-sm" href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener">문의하기</a>
+    <a class="nav__logo" href="index.html" aria-label="크리브먼트 메인 화면"><img src="assets/img/logo-creabment-white.png" alt="CREABMENT" width="1054" height="175"></a>
+    <nav class="nav__menu" aria-label="주 메뉴">
+      <a class="on" href="materials.html">자료실</a>
+      <a href="index.html#areas">하는 일</a>
+      <a href="index.html#service">숏폼 대행</a>
     </nav>
+    <a class="btn btn--red btn--sm" href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener">문의하기</a>
   </div>
 </header>
 
 <main>
-  <section>
+  <section class="top">
     <div class="wrap">
       <span class="eyebrow">무료 자료실</span>
-      <h1 style="font-size:clamp(30px,4.6vw,44px);letter-spacing:-.035em;margin:14px 0 8px">복사해서 바로 쓰는 AI 자료</h1>
-      <p style="color:var(--ink-2);margin:0 0 36px">회색 상자 오른쪽 위 <b>복사</b> 버튼을 누르면 프롬프트가 바로 복사돼요.</p>
+      <h1>복사해서 바로 쓰는 AI 자료</h1>
+      <p>상자 오른쪽 위 <b>복사</b> 버튼을 누르면 프롬프트가 바로 복사돼요.</p>
+    </div>
+  </section>
 
-      <div class="cards">
-        <a class="card" href="materials/claude-edit-setup.html">
-          <div class="card-cover"><span class="num">자료 02 · 2026.12.07</span><span class="big">클로드 편집<br>세팅 5가지</span></div>
-          <div class="card-body">
-            <span class="tag">영상 편집</span>
-            <h3>클로드 영상 편집, 처음에 해두는 세팅 5가지</h3>
-            <p>메모리·지침·안전 영역·폰트·스킬. 한 번 해두면 매번 같은 말을 안 해도 되는 세팅과 실제로 쓰는 프롬프트</p>
-          </div>
+  <section class="list">
+    <div class="wrap">
+      <div class="grid3">
+        <a class="mc" href="materials/claude-edit-setup.html">
+          <div class="mc__cover"><small>자료 02 · 2026.12.07</small>클로드 편집<br>세팅 5가지</div>
+          <div class="mc__body"><span class="mc__tag">영상 편집</span><h3>클로드 영상 편집, 처음에 해두는 세팅 5가지</h3><p>메모리·지침·안전 영역·폰트·스킬. 한 번 해두면 매번 같은 말을 안 해도 되는 세팅과 실제로 쓰는 프롬프트</p></div>
         </a>
-        <a class="card" href="materials/claude-video-edit.html">
-          <div class="card-cover"><span class="num">자료 01 · 2026.12.04</span><span class="big">클로드로<br>영상 편집, 딱 4단계</span></div>
-          <div class="card-body">
-            <span class="tag">영상 편집</span>
-            <h3>클로드로 영상 편집, 딱 4단계</h3>
-            <p>찍은 세로 영상 1개를 자막·그래픽 들어간 릴스 완성본으로 만드는 복사용 프롬프트</p>
-          </div>
+        <a class="mc" href="materials/claude-video-edit.html">
+          <div class="mc__cover"><small>자료 01 · 2026.12.04</small>클로드로<br>영상 편집, 딱 4단계</div>
+          <div class="mc__body"><span class="mc__tag">영상 편집</span><h3>클로드로 영상 편집, 딱 4단계</h3><p>찍은 세로 영상 1개를 자막·그래픽 들어간 릴스 완성본으로 만드는 복사용 프롬프트</p></div>
         </a>
-        <div class="card">
-          <div class="card-cover soon"><span class="num">자료 03</span><span class="big">곧 공개</span></div>
-          <div class="card-body">
-            <span class="tag gray">준비 중</span>
-            <h3>다음 자료를 준비하고 있어요</h3>
-            <p>인스타 @creabment를 팔로우하면 가장 먼저 받아볼 수 있어요.</p>
-          </div>
+        <div class="mc">
+          <div class="mc__cover gray"><small>자료 03</small>곧 공개</div>
+          <div class="mc__body"><span class="mc__tag gray">준비 중</span><h3>다음 자료를 준비하고 있어요</h3><p>인스타 @creabment를 팔로우하면 가장 먼저 받아볼 수 있어요.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>새 자료가 나오면<br>카톡방에 가장 먼저 알려 드려요</h2>
+      <div class="end__row">
+        <a class="btn btn--white" href="https://open.kakao.com/o/gIlsJA0i" target="_blank" rel="noopener">카톡방 들어오기</a>
+        <a class="btn btn--line" href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">인스타 @creabment</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 크리브먼트 · Creator Brand Movement</span>
-    <span><a href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@creabment" target="_blank" rel="noopener">YouTube</a></span>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <span>&copy; 2026 크리브먼트 · Creator Brand Movement</span>
+  <nav>
+    <a href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="https://www.youtube.com/@creabment" target="_blank" rel="noopener">유튜브</a>
+    <a href="https://pf.kakao.com/_xjAxgeX" target="_blank" rel="noopener">카카오톡 채널</a>
+    <a href="https://open.kakao.com/o/gIlsJA0i" target="_blank" rel="noopener">카톡방</a>
+  </nav>
+</div></footer>
 
 </body>
 </html>
