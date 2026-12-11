@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챗GPT에서 캡컷으로 말로만 편집하기 · 크리브먼트</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="크리브먼트">
+<meta property="og:title" content="챗GPT에서 캡컷으로 말로만 편집하기 · 크리브먼트">
+<meta property="og:description" content="캡컷 플러그인 설치부터 스타일 말하기, 수정, 캡컷에서 이어 편집, 스킬 저장까지. 따라 하는 순서와 복사용 문장.">
+<meta property="og:url" content="https://creabment.com/materials/chatgpt-capcut-plugin.html">
+<meta property="og:image" content="https://creabment.com/assets/img/og-creabment.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="PC용 챗GPT 앱(Codex 모드)에 캡컷 플러그인을 설치하고, 촬영본을 올려 말로만 편집하는 순서와 복사용 문장.">
+<link rel="stylesheet" href="../assets/style.css?v=1209b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="크리브먼트 메인 화면"><img src="../assets/img/logo-creabment-white.png" alt="CREABMENT" width="1054" height="175"></a>
+    <nav class="nav">
+      <a href="../materials.html">자료실</a>
+      <a class="hide-sm" href="../index.html#service">대행</a>
+      <a class="btn btn-brand btn-sm" href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<article class="doc">
+  <div class="breadcrumb"><a href="../materials.html">자료실</a> / 자료 06</div>
+  <span class="tag">영상 편집</span>
+  <h1>챗GPT에서 캡컷으로<br>말로만 편집하기</h1>
+  <div class="meta">크리브먼트 · 2026.12.11</div>
+
+  <div class="box box-brand">
+    <strong class="title">🎯 이 자료로 얻는 것</strong>
+    <p>컷을 직접 자르지 않고, 챗GPT에 <b>"컷은 빠르게, 자막은 크게"</b>처럼 말만 해서 캡컷 편집 초안을 받는 방법이에요. <b>설치 → 촬영본 올리기 → 스타일 말하기 → 고치기 → 캡컷에서 마무리 → 스킬 저장</b> 순서로 따라 하세요.</p>
+  </div>
+
+  <nav class="toc">
+    <strong>목차</strong>
+    <ol>
+      <li><a href="#prep">준비물과 되는 곳</a></li>
+      <li><a href="#s1">캡컷 플러그인 설치</a></li>
+      <li><a href="#s2">촬영본 올리고 스타일 말하기</a></li>
+      <li><a href="#s3">말로 고치기</a></li>
+      <li><a href="#s4">캡컷에서 직접 손보기</a></li>
+      <li><a href="#s5">편집 스타일을 스킬로 저장</a></li>
+      <li><a href="#cost">무료·유료</a></li>
+      <li><a href="#fix">자주 막히는 곳</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="prep">🧰 준비물과 되는 곳</h2>
+  <ul>
+    <li><b>PC용 챗GPT 앱</b> (윈도우·맥)과 <b>Codex 모드</b>. 한국에서는 이 방법으로만 설치돼요.</li>
+    <li><b>캡컷 계정</b>. 설치 중에 연결(인증)해요.</li>
+    <li><b>세로 촬영본</b> 1개 이상.</li>
+  </ul>
+  <table class="simple">
+    <tr><th>어디서</th><th>되는 것</th></tr>
+    <tr><td>PC 챗GPT 앱 (Codex 모드)</td><td>설치, 컷 편집 초안, 자막, 음악, AI 이미지·영상 생성</td></tr>
+    <tr><td>모바일 앱 · 웹</td><td>컷 편집 초안과 템플릿 보기만. 프롬프트 설치는 안 돼요</td></tr>
+  </table>
+  <div class="box box-info">
+    <p>ℹ️ 플러그인 메뉴(Customize → Plugins)에서 바로 설치하는 방법은 <b>미국에서만</b> 된다고 안내돼 있어요. 기준: <a href="https://www.capcut.com/resource/how-to-use-capcut-in-chatgpt" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">캡컷 공식 안내</a> (2026년 12월 확인). 메뉴 이름과 지원 범위는 바뀔 수 있어요.</p>
+  </div>
+
+  <h2 id="s1"><span class="step">1</span>캡컷 플러그인 설치</h2>
+  <ol>
+    <li>캡컷 공식 안내 페이지에서 <b>설치 프롬프트</b>를 복사해요.</li>
+    <li>PC 챗GPT 앱을 열고 <b>Codex 모드</b>에서 새 대화를 시작해요.</li>
+    <li>복사한 프롬프트를 붙여넣고 보내요.</li>
+    <li>화면 안내대로 설치하고 <b>캡컷 계정을 연결</b>해요.</li>
+  </ol>
+  <div class="box box-warn">
+    <p>⚠️ 설치 프롬프트는 반드시 <b>캡컷 공식 페이지</b>에서 복사하세요. 출처를 모르는 설치 문장은 붙여넣지 마세요.</p>
+  </div>
+
+  <h2 id="s2"><span class="step">2</span>촬영본 올리고 스타일 말하기</h2>
+  <p>촬영본을 대화에 첨부하고, 원하는 영상을 말로 설명하세요. 캡컷이 컷·전환·자막·배경음악이 들어간 초안을 만들어요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 첫 편집</span><button class="copy-btn" type="button">복사</button></div>
+<pre>첨부한 촬영본으로 캡컷에서 세로(9:16) 릴스 초안을 만들어 줘.
+- 길이: [30초] 안팎
+- 컷: 빠르게, 말 사이 긴 침묵과 다시 말한 부분은 자르기
+- 자막: 크게, 한 줄에 한 문장, 핵심 단어만 색 강조
+- 전환: 컷 사이에 짧은 전환
+- 음악: 목소리보다 작은 [잔잔한] 배경음악
+초안을 만들면 미리보기를 보여 줘.</pre>
+  </div>
+
+  <h2 id="s3"><span class="step">3</span>말로 고치기</h2>
+  <p>마음에 안 드는 곳은 한마디로 고쳐요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 수정</span><button class="copy-btn" type="button">복사</button></div>
+<pre>[자막 더 크게 / 컷 더 빠르게 / 음악 더 작게 / 필터는 따뜻한 색감으로] 바꿔 줘.
+바꾼 부분만 다시 미리보기로 보여 줘.</pre>
+  </div>
+
+  <h2 id="s4"><span class="step">4</span>캡컷에서 직접 손보기</h2>
+  <p>같은 계정으로 <b>PC 캡컷</b>이나 <b>캡컷 웹</b>을 열면 초안이 들어와 있어요. 영상·자막·소리가 트랙별로 나뉘어 있어서 원하는 부분만 직접 고친 뒤 내보내면 돼요.</p>
+
+  <h2 id="s5"><span class="step">5</span>편집 스타일을 스킬로 저장</h2>
+  <p>마음에 드는 결과가 나오면 그 방식을 스킬로 저장해 두세요. 다음 촬영본부터는 스킬만 부르면 같은 스타일로 편집돼요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 스킬 저장</span><button class="copy-btn" type="button">복사</button></div>
+<pre>방금 만든 편집 스타일(컷 속도, 자막 크기·색, 전환, 음악 크기, 필터)을
+[내 릴스 스타일]이라는 이름의 스킬로 저장해 줘.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 다음 영상부터</span><button class="copy-btn" type="button">복사</button></div>
+<pre>[내 릴스 스타일] 스킬로 첨부한 촬영본을 편집해 줘.</pre>
+  </div>
+
+  <h2 id="cost">💳 무료·유료</h2>
+  <table class="simple">
+    <tr><th>기능</th><th>요금</th></tr>
+    <tr><td>컷 편집 초안</td><td>무료</td></tr>
+    <tr><td>자막, AI 이미지·영상 생성</td><td>무료 횟수가 정해져 있고, 넘으면 캡컷 구독·크레딧 필요</td></tr>
+  </table>
+  <div class="box box-info">
+    <p>ℹ️ 챗GPT와 캡컷 요금은 따로예요. 내보낼 때 구독하라고 나오면, 초안에 유료 소재나 기능이 들어갔는지 확인하고 무료 소재로 바꿔 달라고 하세요. 무료 횟수가 정확히 몇 번인지는 공식 안내에 나와 있지 않아요.</p>
+  </div>
+
+  <h2 id="fix">🛠 자주 막히는 곳</h2>
+  <details>
+    <summary>프롬프트를 붙여넣어도 설치가 안 돼요</summary>
+    <p>일반 채팅이나 모바일·웹에서는 안 돼요. <b>PC 챗GPT 앱의 Codex 모드</b> 새 대화인지 확인하세요.</p>
+  </details>
+  <details>
+    <summary>내보낼 때 구독하라고 나와요</summary>
+    <div class="prompt"><div class="prompt-head"><span>복사용</span><button class="copy-btn" type="button">복사</button></div><pre>이 초안에 들어간 유료 소재나 유료 기능을 찾아서 무료로 바꿔 줘. 바꾼 목록도 알려 줘.</pre></div>
+  </details>
+  <details>
+    <summary>자막이 틀려요</summary>
+    <p>틀린 단어를 그대로 말해 주세요. 예: "자막에서 '채취피티'를 '챗GPT'로 고쳐 줘"</p>
+  </details>
+
+  <div class="doc-end">
+    <div class="box box-brand">
+      <strong class="title">📩 다음 자료 받기</strong>
+      <p>인스타 <b>@creabment</b>를 팔로우해 두세요. 매주 하나씩, 바로 따라 하는 AI 활용법을 올려요.</p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">💬 같이 이야기 나눠요</strong>
+      <p>AI로 인스타를 키우는 사람들이 모인 카톡방이 있어요. 새 자료와 강의 소식도 여기에 먼저 알려 드려요.</p>
+      <p style="margin-top:12px"><a class="btn btn-brand" href="https://open.kakao.com/o/gIlsJA0i" target="_blank" rel="noopener">카톡방 들어오기</a></p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">🎬 직접 하기 어렵다면</strong>
+      <p>숏폼 기획·편집 대행도 하고 있어요. <a href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">카카오톡 채널로 "대행 문의"</a>라고 보내 주세요.</p>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 크리브먼트 · Creator Brand Movement</span>
+    <span><a href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@creabment" target="_blank" rel="noopener">YouTube</a></span>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=1209b"></script>
+</body>
+</html>
