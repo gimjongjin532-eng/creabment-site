@@ -142,9 +142,36 @@
   </details>
 
   <div class="doc-end">
+    <div class="box box-brand" id="subscribe">
+      <strong class="title">✉️ 새 자료를 메일로 받아 보세요</strong>
+      <p>새 자료가 올라오면 평일 아침·저녁에 메일로 알려 드려요. 언제든 메일 맨 아래에서 구독을 취소할 수 있어요.</p>
+      <form id="sub-form" action="https://00d49327.sibforms.com/serve/MUIFAKitRWD2tUoDhjtOD8_VD1tJlzEdtKouxXqhpwdKLQsL47fAO1wRtTKJnCUXgPG5eYa5xUT_RRMWfu85OCKQXmIw7zeSTnN6cwQ1Hjn1_6Woc41VGUfJIeLHs2bSTYdMHpMNix9_H-0cg34ssryg0j0XxVi56IbXKHNkBUw3Y1jpZQqGdhtyoJPStxWINLa6YfXXBP6LvoBptA==" method="POST" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <input type="email" name="EMAIL" required placeholder="이메일 주소" autocomplete="email" style="flex:1;min-width:180px;padding:12px 14px;border:1px solid #ccc;border-radius:10px;font-size:15px">
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="display:none">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button class="btn btn-brand" type="submit">무료 구독하기</button>
+      </form>
+      <label style="display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:13px;opacity:.85"><input type="checkbox" id="sub-agree" style="margin-top:3px"> 새 자료 안내 메일을 받는 데 동의해요. (이메일 주소만 받고, 메일 발송에만 써요)</label>
+      <p id="sub-msg" style="margin-top:8px;font-size:14px;font-weight:700"></p>
+    </div>
+    <script>
+    (function(){
+      var f=document.getElementById('sub-form'), m=document.getElementById('sub-msg');
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(!document.getElementById('sub-agree').checked){m.textContent='메일 수신 동의에 체크해 주세요.';return;}
+        var d=new FormData(f); d.append('isAjax','1');
+        m.textContent='저장 중이에요…';
+        fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){
+          m.textContent='구독 완료! 새 자료가 올라오면 메일로 알려 드릴게요.'; f.reset();
+        }).catch(function(){ m.textContent='구독이 저장되지 않았어요. 잠시 뒤 다시 시도해 주세요.'; });
+      });
+    })();
+    </script>
     <div class="box box-brand">
       <strong class="title">📩 다음 자료 받기</strong>
-      <p>인스타 <b>@creabment</b>를 팔로우해 두세요. 매주 하나씩, 바로 따라 하는 AI 활용법을 올려요.</p>
+      <p>인스타 <b>@creabment</b>를 팔로우해 두세요. 자주 새로, 바로 따라 하는 AI 활용법을 올려요.</p>
     </div>
     <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
       <strong class="title">💬 같이 이야기 나눠요</strong>
