@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드에 MCP 5개 한 번에 설치하고 조합하기 · 크리브먼트</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="크리브먼트">
+<meta property="og:title" content="클로드에 MCP 5개 한 번에 설치하고 조합하기 · 크리브먼트">
+<meta property="og:description" content="Playwright·Perplexity·Firecrawl·Glif·Chrome DevTools MCP를 클로드 코드에 설치하는 공식 명령과, 5개를 묶어 쓰는 복사용 문장.">
+<meta property="og:url" content="https://creabment.com/materials/claude-mcp-5.html">
+<meta property="og:image" content="https://creabment.com/assets/img/og-creabment.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="클로드 코드에 MCP 5개(Playwright, Perplexity, Firecrawl, Glif, Chrome DevTools)를 설치하는 공식 명령, 비용, 확인 방법, 조합 예시.">
+<link rel="stylesheet" href="../assets/style.css?v=1209b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="크리브먼트 메인 화면"><img src="../assets/img/logo-creabment-white.png" alt="CREABMENT" width="1054" height="175"></a>
+    <nav class="nav">
+      <a href="../materials.html">자료실</a>
+      <a class="hide-sm" href="../index.html#service">대행</a>
+      <a class="btn btn-brand btn-sm" href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+
+<article class="doc">
+  <div class="breadcrumb"><a href="../materials.html">자료실</a> / 자료 08</div>
+  <span class="tag">AI 자동화</span>
+  <h1>클로드에 MCP 5개<br>한 번에 설치하고 조합하기</h1>
+  <div class="meta">크리브먼트 · 2026.12.14</div>
+
+  <div class="box box-brand">
+    <strong class="title">🎯 이 자료로 얻는 것</strong>
+    <p>영상에서 소개한 MCP 5개(<b>Playwright · Perplexity · Firecrawl · Glif · Chrome DevTools</b>)를 <b>클로드 코드</b>에 설치하는 공식 명령과, 5개를 묶어서 쓰는 복사용 문장이에요. MCP는 클로드에 바깥 도구를 꽂는 연결 단자라고 생각하면 돼요.</p>
+  </div>
+
+  <div class="box box-warn">
+    <p>⚠️ <b>먼저 읽어 주세요.</b> 아래 명령은 각 도구의 <b>공식 문서에 적힌 그대로</b>예요(2026년 12월 14일 확인). 5개 중 <b>Perplexity와 Glif는 돈이 들어요.</b> 설치 명령과 요금은 바뀔 수 있으니, 안 되면 각 항목의 공식 문서 링크를 먼저 보세요. 영상에서 "수백 개 모델"이라고 말한 부분은 Glif 공식 문서 기준 <b>100개 이상</b>이 맞아요.</p>
+  </div>
+
+  <nav class="toc">
+    <strong>목차</strong>
+    <ol>
+      <li><a href="#prep">준비물과 비용</a></li>
+      <li><a href="#all">5개 한 번에 설치하기</a></li>
+      <li><a href="#s1">Playwright MCP</a></li>
+      <li><a href="#s2">Perplexity MCP</a></li>
+      <li><a href="#s3">Firecrawl MCP</a></li>
+      <li><a href="#s4">Glif MCP</a></li>
+      <li><a href="#s5">Chrome DevTools MCP</a></li>
+      <li><a href="#combo">5개 조합해서 쓰는 예시</a></li>
+      <li><a href="#fix">자주 막히는 곳</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="prep">🧰 준비물과 비용</h2>
+  <ul>
+    <li><b>클로드 코드</b>(터미널이나 데스크톱 앱에서 쓰는 Claude Code). 아래 명령은 터미널에 붙여넣어요.</li>
+    <li><b>Node.js</b>: Playwright MCP는 20 이상이 필요해요. Chrome DevTools MCP도 Node.js가 필요해요.</li>
+    <li><b>크롬 브라우저</b>(Chrome DevTools MCP용, 최신 정식 버전).</li>
+  </ul>
+  <table class="simple">
+    <tr><th>MCP</th><th>만든 곳</th><th>비용·계정</th></tr>
+    <tr><td>Playwright</td><td>Microsoft</td><td>무료. 키·계정 필요 없음</td></tr>
+    <tr><td>Perplexity</td><td>Perplexity</td><td><b>유료.</b> Perplexity API 계정 필요, 쓴 만큼 API 요금</td></tr>
+    <tr><td>Firecrawl</td><td>Firecrawl</td><td>검색·수집·문서 읽기는 계정 없이 하루 한도 안에서 가능. 더 쓰려면 로그인 또는 API 키(크레딧 차감)</td></tr>
+    <tr><td>Glif</td><td>Glif</td><td><b>유료.</b> Glif Pro 요금제 이상 + 작업마다 Glif 크레딧</td></tr>
+    <tr><td>Chrome DevTools</td><td>Google Chrome DevTools 팀</td><td>무료. 키·계정 필요 없음</td></tr>
+  </table>
+  <div class="box box-info">
+    <p>ℹ️ Firecrawl의 정확한 하루 한도와 무료 크레딧 수는 공식 문서에서 숫자로 확인하지 못했어요. Firecrawl 사이트에서 직접 보세요.</p>
+  </div>
+
+  <h2 id="all"><span class="step">1</span>5개 한 번에 설치하기</h2>
+  <p>터미널에 아래 다섯 줄을 붙여넣으면 돼요. 유료인 Perplexity·Glif가 필요 없으면 그 줄은 빼세요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 클로드 코드 터미널에 붙여넣기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp add playwright npx @playwright/mcp@latest
+claude mcp add --transport http perplexity https://api.perplexity.ai/mcp
+claude mcp add --web firecrawl https://mcp.firecrawl.dev/v2/mcp-search
+claude mcp add --scope user --transport http glif https://glif.app/api/mcp
+claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest</pre>
+  </div>
+  <p>설치가 됐는지는 이렇게 확인해요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 설치 확인</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp list</pre>
+  </div>
+  <ul>
+    <li>클로드 코드 안에서 <code>/mcp</code>를 치면 연결 상태가 보이고, 로그인이 필요한 MCP(Perplexity, Glif)는 여기서 로그인해요.</li>
+    <li>지울 때는 <code>claude mcp remove 이름</code>.</li>
+    <li><code>--scope user</code>는 "내 모든 프로젝트에서 쓰기"예요. 빼면 지금 폴더에서만 써요.</li>
+  </ul>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Claude Code 공식 문서 · MCP</a> (2026년 12월 14일 확인)</p>
+
+  <h2 id="s1"><span class="step">2</span>Playwright MCP — 브라우저를 직접 띄워서 클릭·입력</h2>
+  <p>클로드가 브라우저를 직접 열고, 누르고, 글자를 넣어 봐요. 내가 만든 사이트가 제대로 되는지 시켜서 확인할 때 좋아요. 기본은 클로드 전용 브라우저 창이 새로 떠요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 설치</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp add playwright npx @playwright/mcp@latest</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 써 보기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>Playwright로 [내 사이트 주소]를 열어서 [문의하기] 버튼을 누르고, 폼에 시험 글자를 넣어 제출까지 되는지 확인해 줘. 안 되는 곳은 화면과 함께 알려 줘.</pre>
+  </div>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Microsoft Playwright MCP 공식 저장소</a> (2026년 12월 14일 확인)</p>
+
+  <h2 id="s2"><span class="step">3</span>Perplexity MCP — 최신 뉴스·문서를 검색해서 답하기</h2>
+  <p>클로드가 필요할 때 Perplexity의 실시간 웹 검색을 불러서, 배운 지 오래된 정보 대신 최신 자료를 보고 답해요. 모든 답에 자동으로 붙는 건 아니고, "검색해서 알려 줘"처럼 시키면 써요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 설치 (설치 뒤 /mcp 에서 로그인)</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp add --transport http perplexity https://api.perplexity.ai/mcp</pre>
+  </div>
+  <div class="box box-warn">
+    <p>⚠️ Perplexity MCP는 <b>Perplexity API 요금</b>이 나가요. 공식 문서에 "연결한 API 키로 표준 API 요금이 청구된다"고 적혀 있고, 무료 구간 안내는 없어요.</p>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 써 보기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>Perplexity로 [주제]의 이번 주 소식을 검색해서, 출처 링크와 함께 5줄로 정리해 줘.</pre>
+  </div>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://docs.perplexity.ai/guides/mcp-server" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Perplexity 공식 문서 · MCP Server</a> (2026년 12월 14일 확인)</p>
+
+  <h2 id="s3"><span class="step">4</span>Firecrawl MCP — 웹사이트를 수집해서 대화창에 넣기</h2>
+  <p>웹페이지 주소를 주면 본문을 깔끔한 글(마크다운)로 바꿔서 클로드 대화에 넣어 줘요. 경쟁사 가격표, 긴 안내 페이지를 읽힐 때 좋아요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 설치 (공식 문서의 클로드 코드용 명령)</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp add --web firecrawl https://mcp.firecrawl.dev/v2/mcp-search</pre>
+  </div>
+  <ul>
+    <li><code>--web</code>은 claude.ai 계정에 커넥터로 붙이는 방식이에요. <b>claude.ai 로그인과 유료 클로드 요금제, 최신 클로드 코드</b>가 필요해요. 이렇게 붙인 건 <code>claude mcp remove</code>가 아니라 claude.ai 커넥터 설정에서 지워요.</li>
+    <li>설치 뒤 새 대화를 열어야 보여요.</li>
+  </ul>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 써 보기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>Firecrawl로 [웹페이지 주소]를 수집해서, 요금표만 표로 정리해 줘.</pre>
+  </div>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://docs.firecrawl.dev/mcp-server" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Firecrawl 공식 문서 · MCP</a> (2026년 12월 14일 확인)</p>
+
+  <h2 id="s4"><span class="step">5</span>Glif MCP — 이미지·영상 모델 100개 이상 연결</h2>
+  <p>이름은 Glyph가 아니라 <b>Glif</b>예요. 만들고 싶은 걸 말로 설명하면 Glif가 알맞은 모델을 골라서 이미지·영상·소리를 만들어요. 공식 문서 기준 OpenAI, Google, Black Forest Labs 등 <b>100개 이상</b>의 모델을 써요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 설치 (설치 뒤 /mcp 에서 Glif 로그인)</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp add --scope user --transport http glif https://glif.app/api/mcp</pre>
+  </div>
+  <div class="box box-warn">
+    <p>⚠️ Glif MCP를 클로드에서 쓰는 건 <b>Glif Pro 요금제 이상</b>에 포함돼 있고, 만들 때마다 Glif 크레딧이 나가요. 예전 설치 방식(<code>npx @glifxyz/glif-mcp-server</code>)은 공식 저장소에 "더 이상 쓰지 않음"으로 적혀 있으니 쓰지 마세요.</p>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 써 보기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>Glif로 [제품 사진 설명]을 넣은 인스타 광고 이미지 3장을 만들어 줘. 프롬프트는 네가 알아서 짜고, 어떤 모델을 썼는지도 알려 줘.</pre>
+  </div>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://docs.glif.app/" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Glif 공식 문서</a>, <a href="https://github.com/glifxyz/glif-mcp-server" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Glif MCP 공식 저장소</a> (2026년 12월 14일 확인)</p>
+
+  <h2 id="s5"><span class="step">6</span>Chrome DevTools MCP — 크롬을 들여다보고 조작하기</h2>
+  <p>클로드가 크롬을 조작하고, 화면 내용·오류 기록·속도까지 들여다봐요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 설치</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest</pre>
+  </div>
+  <div class="box box-info">
+    <p>ℹ️ <b>"지금 열려 있는 탭"을 읽게 하려면 한 가지를 더 해야 해요.</b> 기본 설치는 클로드 전용 크롬을 <b>새로</b> 띄워서, 내가 쓰던 탭과 로그인은 보이지 않아요. 내가 쓰던 크롬에 붙이려면 ① 크롬 144 이상에서 주소창에 <code>chrome://inspect/#remote-debugging</code>을 열어 원격 디버깅을 켜고 ② 실행 옵션에 <code>--autoConnect</code>를 붙인 뒤 ③ 크롬에 뜨는 허용 창을 눌러요.</p>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 열려 있는 내 크롬에 붙이기 (공식 옵션을 조합한 예시)</span><button class="copy-btn" type="button">복사</button></div>
+<pre>claude mcp add chrome-devtools --scope user -- npx chrome-devtools-mcp@latest --autoConnect</pre>
+  </div>
+  <p>이 줄은 공식 문서의 설치 명령과 <code>--autoConnect</code> 옵션을 합친 예시예요. 크리브먼트가 직접 실행해 확인한 줄은 아니니, 안 되면 아래 공식 저장소의 설명을 보세요. 더 쉬운 방법으로, Anthropic의 크롬 확장 프로그램 <b>Claude in Chrome</b>(유료 클로드 요금제)은 사이드 패널에서 지금 보고 있는 탭을 바로 읽어요. 이건 MCP 설치 명령이 아니라 확장 프로그램이에요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 써 보기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>Chrome DevTools로 지금 열려 있는 탭의 내용을 읽어서 핵심만 5줄로 요약해 줘. 콘솔에 오류가 있으면 같이 알려 줘.</pre>
+  </div>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Chrome DevTools MCP 공식 저장소</a>, <a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Claude in Chrome 공식 문서</a> (2026년 12월 14일 확인)</p>
+
+  <h2 id="combo"><span class="step">7</span>5개 조합해서 쓰는 예시</h2>
+  <p>하나씩 쓰는 것보다 이어서 쓸 때 힘이 나요. 아래 문장을 그대로 붙여넣고 [ ] 안만 바꾸세요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 조사 → 수집 → 만들기 → 확인</span><button class="copy-btn" type="button">복사</button></div>
+<pre>아래 순서로 해 줘. 단계마다 무엇을 했는지 한 줄씩 알려 줘.
+1. Perplexity로 [주제]의 최근 소식을 검색해서 믿을 만한 글 3개를 골라.
+2. Firecrawl로 그 3개 페이지 본문을 수집해서 핵심만 정리해.
+3. 정리한 내용으로 인스타 카드뉴스 5장 문구를 써.
+4. Glif로 첫 장에 쓸 이미지를 1장 만들어. 프롬프트는 네가 짜.
+5. 내 사이트 [주소]에 올린 뒤라면, Playwright로 열어서 글과 이미지가 제대로 보이는지 확인해.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 내 사이트 점검</span><button class="copy-btn" type="button">복사</button></div>
+<pre>Playwright로 [내 사이트 주소]를 열어 메뉴를 하나씩 눌러 보고, Chrome DevTools로 콘솔 오류와 느린 부분을 찾아서 고칠 순서대로 표로 정리해 줘.</pre>
+  </div>
+
+  <h2 id="fix">🛠 자주 막히는 곳</h2>
+  <details>
+    <summary>명령을 넣었는데 목록에 안 보여요</summary>
+    <p><code>claude mcp list</code>로 먼저 보세요. <code>--scope user</code> 없이 설치하면 설치한 그 폴더에서만 보여요. 클로드 코드를 껐다 켜거나 새 대화를 열어 보세요.</p>
+  </details>
+  <details>
+    <summary>npx를 찾을 수 없다고 나와요</summary>
+    <p>Node.js가 없어서예요. Node.js(20 이상)를 설치한 뒤 터미널을 새로 열고 다시 해 보세요.</p>
+  </details>
+  <details>
+    <summary>Perplexity·Glif가 "로그인 필요"로 떠요</summary>
+    <p>클로드 코드 안에서 <code>/mcp</code>를 치고 해당 항목에서 로그인하세요. 두 개는 유료 계정이 있어야 해요.</p>
+  </details>
+  <details>
+    <summary>Chrome DevTools가 빈 크롬 창만 띄워요</summary>
+    <p>정상이에요. 기본은 전용 크롬을 새로 띄워요. 내가 쓰던 탭을 읽히려면 위 6번의 <code>--autoConnect</code> 방법을 쓰세요.</p>
+  </details>
+  <details>
+    <summary>클로드 데스크톱 앱(대화창)에서도 되나요?</summary>
+    <p>이 자료의 명령은 클로드 코드 기준이에요. Perplexity·Glif·Firecrawl은 claude.ai의 사용자 지정 커넥터로 주소를 넣어 붙이는 방법이 각 공식 문서에 있어요(유료 클로드 요금제 필요). Playwright와 Chrome DevTools는 각 공식 저장소의 설정 예시를 보세요.</p>
+  </details>
+
+  <div class="doc-end">
+    <div class="box box-brand" id="subscribe">
+      <strong class="title">✉️ 새 자료를 메일로 받아 보세요</strong>
+      <p>새 자료가 올라오면 평일 아침·저녁에 메일로 알려 드려요. 언제든 메일 맨 아래에서 구독을 취소할 수 있어요.</p>
+      <form id="sub-form" action="https://00d49327.sibforms.com/serve/MUIFAKitRWD2tUoDhjtOD8_VD1tJlzEdtKouxXqhpwdKLQsL47fAO1wRtTKJnCUXgPG5eYa5xUT_RRMWfu85OCKQXmIw7zeSTnN6cwQ1Hjn1_6Woc41VGUfJIeLHs2bSTYdMHpMNix9_H-0cg34ssryg0j0XxVi56IbXKHNkBUw3Y1jpZQqGdhtyoJPStxWINLa6YfXXBP6LvoBptA==" method="POST" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <input type="email" name="EMAIL" required placeholder="이메일 주소" autocomplete="email" style="flex:1;min-width:180px;padding:12px 14px;border:1px solid #ccc;border-radius:10px;font-size:15px">
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="display:none">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button class="btn btn-brand" type="submit">무료 구독하기</button>
+      </form>
+      <label style="display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:13px;opacity:.85"><input type="checkbox" id="sub-agree" style="margin-top:3px"> 새 자료 안내 메일을 받는 데 동의해요. (이메일 주소만 받고, 메일 발송에만 써요)</label>
+      <p id="sub-msg" style="margin-top:8px;font-size:14px;font-weight:700"></p>
+    </div>
+    <script>
+    (function(){
+      var f=document.getElementById('sub-form'), m=document.getElementById('sub-msg');
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(!document.getElementById('sub-agree').checked){m.textContent='메일 수신 동의에 체크해 주세요.';return;}
+        var d=new FormData(f); d.append('isAjax','1');
+        m.textContent='저장 중이에요…';
+        fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){
+          m.textContent='구독 완료! 새 자료가 올라오면 메일로 알려 드릴게요.'; f.reset();
+        }).catch(function(){ m.textContent='구독이 저장되지 않았어요. 잠시 뒤 다시 시도해 주세요.'; });
+      });
+    })();
+    </script>
+    <div class="box box-brand">
+      <strong class="title">📩 다음 자료 받기</strong>
+      <p>인스타 <b>@creabment</b>를 팔로우해 두세요. 자주 새로, 바로 따라 하는 AI 활용법을 올려요.</p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">💬 같이 이야기 나눠요</strong>
+      <p>AI로 인스타를 키우는 사람들이 모인 카톡방이 있어요. 새 자료와 강의 소식도 여기에 먼저 알려 드려요.</p>
+      <p style="margin-top:12px"><a class="btn btn-brand" href="https://open.kakao.com/o/gIlsJA0i" target="_blank" rel="noopener">카톡방 들어오기</a></p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">🎬 직접 하기 어렵다면</strong>
+      <p>숏폼 기획·편집 대행도 하고 있어요. <a href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">카카오톡 채널로 "대행 문의"</a>라고 보내 주세요.</p>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 크리브먼트 · Creator Brand Movement</span>
+    <span><a href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@creabment" target="_blank" rel="noopener">YouTube</a></span>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=1209b"></script>
+<a class="sub-bar" id="sub-bar" href="#subscribe">✉️ 새 자료 메일로 받기 <span class="b">무료 구독</span></a>
+<style>
+.sub-bar{position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto;background:#0b0b0b;color:#fff;border-radius:999px;padding:10px 10px 10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-weight:700;font-size:14px;text-decoration:none;transition:opacity .25s,transform .25s}
+.sub-bar .b{background:#f21d24;border-radius:999px;padding:9px 16px;font-size:13px;white-space:nowrap}
+.sub-bar.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById('sub-bar'), box=document.getElementById('subscribe');
+  if(!bar||!box) return;
+  try{ if(localStorage.getItem('crb-subscribed')) { bar.remove(); return; } }catch(e){}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle('hide', e.isIntersecting); }); }).observe(box);
+  }
+  var f=document.getElementById('sub-form');
+  if(f) f.addEventListener('submit',function(){ setTimeout(function(){
+    var m=document.getElementById('sub-msg');
+    if(m && m.textContent.indexOf('구독 완료')===0){ try{localStorage.setItem('crb-subscribed','1')}catch(e){} bar.remove(); }
+  },2500); });
+})();
+</script>
+</body>
+</html>
