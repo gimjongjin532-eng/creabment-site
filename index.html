@@ -453,9 +453,10 @@ btn.addEventListener('click', async () => {
   var d=document.getElementById('reel-dialog');
   if(d){ document.querySelectorAll('.reel').forEach(function(r){ r.addEventListener('click',function(){
       var v=d.querySelector('video'); v.poster='assets/ref/'+r.dataset.v+'.jpg'; v.src='assets/ref/'+r.dataset.v+'.mp4'; d.showModal(); v.play().catch(function(){}); }); });
-    d.addEventListener('close',function(){ d.querySelector('video').pause(); });
-    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
-    d.querySelector('button').addEventListener('click',function(){ d.close(); }); }
+    var shut=function(){ d.querySelector('video').pause(); if(d.open) d.close(); };
+    d.addEventListener('close',shut); d.addEventListener('cancel',shut);
+    d.addEventListener('click',function(e){ if(e.target===d) shut(); });
+    d.querySelector('button').addEventListener('click',shut); }
 })();
 </script>
 </body>
