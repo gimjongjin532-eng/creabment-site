@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월 구독 없이 AI 영상 만들기 · 크리브먼트</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="크리브먼트">
+<meta property="og:title" content="월 구독 없이 AI 영상 만들기 · 크리브먼트">
+<meta property="og:description" content="무료 오픈소스 프로그램 Open Generative AI를 설치하고 첫 영상을 만드는 순서와 복사용 프롬프트.">
+<meta property="og:url" content="https://creabment.com/materials/open-generative-ai.html">
+<meta property="og:image" content="https://creabment.com/assets/img/og-creabment.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Open Generative AI 설치, API 키 넣기, 영상 만들기, 클로드 코드 연결 순서와 무료인 것·돈이 드는 것 정리.">
+<link rel="stylesheet" href="../assets/style.css?v=1209b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="크리브먼트 메인 화면"><img src="../assets/img/logo-creabment-white.png" alt="CREABMENT" width="1054" height="175"></a>
+    <nav class="nav">
+      <a href="../materials.html">자료실</a>
+      <a class="hide-sm" href="../index.html#service">대행</a>
+      <a class="btn btn-brand btn-sm" href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+
+<article class="doc">
+  <div class="breadcrumb"><a href="../materials.html">자료실</a> / 자료 11</div>
+  <span class="tag">AI 영상</span>
+  <h1>월 구독 없이<br>AI 영상 만들기</h1>
+  <div class="meta">크리브먼트 · 2026.12.17</div>
+
+  <div class="box box-brand">
+    <strong class="title">🎯 이 자료로 얻는 것</strong>
+    <p>영상·이미지 모델 200개 이상을 한곳에서 쓰는 오픈소스 프로그램 <b>Open Generative AI</b>를 내 컴퓨터에 설치하고, 첫 영상을 만드는 순서예요. 코딩은 몰라도 돼요.</p>
+  </div>
+
+  <h2 id="cost">💰 무료인 것과 돈이 드는 것</h2>
+  <p>시작하기 전에 이것부터 보세요. <b>프로그램은 무료지만, 유명한 영상 모델은 만들 때마다 돈이 들어요.</b></p>
+  <table class="simple">
+    <tr><th>항목</th><th>비용</th></tr>
+    <tr><td>프로그램 설치와 사용</td><td>무료 (월 구독 없음)</td></tr>
+    <tr><td>내 컴퓨터에서 돌리는 이미지 모델</td><td>무료 (컴퓨터 성능이 필요해요)</td></tr>
+    <tr><td>클링, Veo, 미드저니 같은 온라인 모델</td><td>만들 때마다 결제</td></tr>
+  </table>
+  <p>온라인 모델은 <b>MuAPI</b>라는 서비스에 돈을 미리 충전해 두고 쓰는 방식이에요. 가격 예시는 이래요.</p>
+  <table class="simple">
+    <tr><th>모델</th><th>한 번 만들 때</th></tr>
+    <tr><td>Veo 3 Fast (영상)</td><td>약 0.6달러</td></tr>
+    <tr><td>Veo 3 (영상)</td><td>약 2.5달러</td></tr>
+    <tr><td>FLUX Dev (이미지)</td><td>약 0.015달러</td></tr>
+  </table>
+  <p>길이와 화질에 따라 달라져요. 충전한 돈은 기한이 없지만 <b>환불이 안 되니</b> 처음에는 적게 넣으세요.</p>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://muapi.ai/pricing" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">MuAPI 가격표</a>, <a href="https://muapi.ai/refund-policy" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">환불 규정</a> (2026년 12월 17일 확인)</p>
+
+  <nav class="toc">
+    <strong>목차</strong>
+    <ol>
+      <li><a href="#s1">깃허브 링크 열기</a></li>
+      <li><a href="#s2">설치하기</a></li>
+      <li><a href="#s3">API 키 넣기</a></li>
+      <li><a href="#s4">모델 고르고 영상 만들기</a></li>
+      <li><a href="#s5">시네마 스튜디오 쓰기</a></li>
+      <li><a href="#s6">클로드 코드·코덱스와 연결하기</a></li>
+      <li><a href="#free">돈 안 들이고 이미지 만들기</a></li>
+      <li><a href="#fix">자주 막히는 곳</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s1"><span class="step">1</span>깃허브 링크 열기</h2>
+  <p>아래 버튼은 만든 사람이 직접 올리는 공식 다운로드 페이지예요. 이름이 비슷한 다른 사이트에서는 받지 마세요.</p>
+  <p style="margin:14px 0 6px"><a class="btn btn-brand" href="https://github.com/Anil-matcha/Open-Generative-AI/releases/latest" target="_blank" rel="noopener">공식 다운로드 페이지 열기</a></p>
+  <p>맨 위 최신 버전의 <b>Assets</b>를 펼쳐서 내 컴퓨터에 맞는 파일을 받아요.</p>
+  <table class="simple">
+    <tr><th>내 컴퓨터</th><th>받을 파일</th></tr>
+    <tr><td>윈도우</td><td>이름에 <code>Setup</code>이 있고 <code>.exe</code>로 끝나는 파일</td></tr>
+    <tr><td>맥 (M1 이후)</td><td><code>arm64.dmg</code>로 끝나는 파일</td></tr>
+    <tr><td>맥 (인텔)</td><td><code>arm64</code>가 없는 <code>.dmg</code> 파일</td></tr>
+  </table>
+
+  <h2 id="s2"><span class="step">2</span>설치하기</h2>
+  <p>이 프로그램은 개발자 서명이 없어서 <b>처음 열 때 경고창이 떠요.</b> 공식 페이지에서 받은 파일이 맞는지 확인한 다음 진행하세요. 회사 컴퓨터라면 담당자에게 먼저 물어보세요.</p>
+  <p><b>윈도우</b></p>
+  <ol>
+    <li>받은 파일을 두 번 눌러 실행해요.</li>
+    <li>파란 경고창이 뜨면 <b>추가 정보</b> → <b>실행</b>을 눌러요.</li>
+    <li>설치가 끝나면 시작 메뉴에서 <b>Open Generative AI</b>를 열어요.</li>
+  </ol>
+  <p><b>맥</b></p>
+  <ol>
+    <li>받은 파일을 열고 앱을 <b>응용 프로그램</b> 폴더로 옮겨요.</li>
+    <li>앱을 한 번 열어요. 이때는 막히는 게 정상이에요.</li>
+    <li><b>시스템 설정 → 개인정보 보호 및 보안</b>을 아래로 내려 <b>그래도 열기</b>를 눌러요.</li>
+  </ol>
+
+  <h2 id="s3"><span class="step">3</span>API 키 넣기</h2>
+  <p>API 키는 프로그램이 내 MuAPI 계정을 쓰게 해 주는 열쇠예요.</p>
+  <ol>
+    <li><a href="https://muapi.ai/access-keys" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">MuAPI 키 화면</a>에서 가입하거나 로그인해요.</li>
+    <li><b>Key Name</b>에 알아볼 이름을 적고 <b>Generate Key</b>를 눌러요.</li>
+    <li><b>Copy Key</b>로 복사해요. 키는 <b>이때 한 번만</b> 보여요.</li>
+    <li>프로그램을 처음 쓸 때 나오는 칸에 붙여넣어요. 이름이 아니라 복사한 키를 넣어야 해요.</li>
+    <li>새 계정에 주는 적은 무료 크레딧을 다 쓰면 <b>Dashboard → Billing → Add Credits</b>에서 충전해요.</li>
+  </ol>
+  <div class="box box-brand">
+    <strong class="title">🔒 키는 비밀번호처럼 다루세요</strong>
+    <p>키를 아는 사람은 내가 충전한 돈을 쓸 수 있어요. 채팅방, 댓글, 화면 녹화에 보이지 않게 하고, 새어 나갔다면 키 화면에서 지우고 새로 만드세요.</p>
+  </div>
+
+  <h2 id="s4"><span class="step">4</span>모델 고르고 영상 만들기</h2>
+  <ol>
+    <li><b>Video Studio</b>를 열어요.</li>
+    <li>모델을 골라요. 글만으로 만들 수도 있고, 첫 장면 사진을 넣을 수도 있어요.</li>
+    <li>화면 비율을 골라요. 릴스와 쇼츠는 <b>9:16</b>이에요.</li>
+    <li>아래 프롬프트를 붙여넣고 [ ] 안만 바꾼 뒤 생성을 눌러요.</li>
+  </ol>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 첫 영상 프롬프트</span><button class="copy-btn" type="button">복사</button></div>
+<pre>[비 오는 밤거리]를 [우산 쓴 사람]이 천천히 걸어간다.
+카메라는 뒤에서 부드럽게 따라간다.
+젖은 바닥에 [주황색 간판 불빛]이 비친다.
+실사 느낌, 얕은 초점, 영화 같은 조명.
+글자와 로고는 넣지 않는다.</pre>
+  </div>
+  <p>처음에는 <b>짧은 길이, 낮은 화질</b>로 한 번만 만들어 보세요. 마음에 들 때 화질을 올리면 돈이 덜 들어요.</p>
+
+  <h2 id="s5"><span class="step">5</span>시네마 스튜디오 쓰기</h2>
+  <p><b>Cinema Studio</b>에서는 렌즈, 초점 거리, 조리개를 골라서 영화 같은 장면을 만들어요.</p>
+  <table class="simple">
+    <tr><th>만들고 싶은 느낌</th><th>이렇게 골라 보세요</th></tr>
+    <tr><td>넓은 풍경</td><td>초점 거리 짧게 (24mm 근처)</td></tr>
+    <tr><td>눈으로 보는 듯한 자연스러움</td><td>35~50mm</td></tr>
+    <tr><td>인물만 또렷하고 배경은 흐리게</td><td>85mm 근처, 조리개 숫자 작게 (f/1.4)</td></tr>
+  </table>
+  <p>실제 카메라를 움직이는 게 아니라, 고른 값을 AI에게 글로 전달하는 방식이에요. 그래서 결과가 매번 조금씩 달라요.</p>
+
+  <h2 id="s6"><span class="step">6</span>클로드 코드·코덱스와 연결하기</h2>
+  <p>MuAPI가 따로 내놓은 <b>스킬</b>을 설치하면 클로드 코드나 코덱스에 말로 시켜서 영상을 만들 수 있어요. 여기서도 만들 때마다 충전한 돈이 나가요.</p>
+  <p>먼저 <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Node.js</a>를 설치하고, 터미널에 한 줄씩 붙여넣어요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 1. 스킬 설치</span><button class="copy-btn" type="button">복사</button></div>
+<pre>npx skills add https://muapi.ai</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 2. 실행 도구 설치</span><button class="copy-btn" type="button">복사</button></div>
+<pre>npm install -g muapi-cli</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 3. 키 넣기 (물어보면 붙여넣기)</span><button class="copy-btn" type="button">복사</button></div>
+<pre>muapi auth configure</pre>
+  </div>
+  <p>키는 대화창에 적지 말고 3번 명령이 물어볼 때만 넣으세요. 스킬이 키를 못 찾으면 <code>MUAPI_API_KEY</code>라는 환경 변수에 키를 넣어야 해요.</p>
+  <p>이제 클로드 코드나 코덱스를 새로 열고 이렇게 시켜요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>복사용 · 숏폼 3편 만들기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>muapi 스킬로 [주제] 숏폼 영상 3편을 만들어 줘.
+
+- 세로 9:16, 한 편에 5초
+- 먼저 편마다 장면을 한 줄로 적어서 보여 줘
+- 어떤 모델을 쓸지, 모두 얼마가 드는지 먼저 알려 줘
+- 내가 좋다고 하기 전에는 만들지 마
+- 1편만 먼저 만들고, 확인받은 다음 나머지를 만들어 줘
+- 완성된 영상은 [폴더 이름] 폴더에 저장해 줘</pre>
+  </div>
+  <p style="font-size:14px;opacity:.8">기준: <a href="https://github.com/SamurAIGPT/muapi-skills" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">muapi-skills 공식 안내</a> (2026년 12월 17일 확인)</p>
+
+  <h2 id="free">🆓 돈 안 들이고 이미지 만들기</h2>
+  <p>내 컴퓨터에서 직접 돌리면 키도 충전도 필요 없어요.</p>
+  <ol>
+    <li><b>Settings → Local Models</b>를 열어요.</li>
+    <li><b>sd.cpp</b> 엔진을 설치해요.</li>
+    <li>모델을 하나 받아요. 처음이면 가장 가벼운 편인 <b>Dreamshaper 8</b>(약 2.1GB)이 좋아요.</li>
+    <li><b>Image Studio</b>에서 모델 옆 <b>⚡ Local</b>을 켜고 만들어요.</li>
+  </ol>
+  <p>영상도 내 컴퓨터로 만들 수 있지만, 성능 좋은 그래픽카드(NVIDIA·AMD)와 <b>Wan2GP</b>라는 프로그램을 따로 설치해야 해서 처음에는 권하지 않아요.</p>
+
+  <h2 id="fix">🛠 자주 막히는 곳</h2>
+  <details>
+    <summary>생성을 눌러도 안 만들어져요</summary>
+    <p>MuAPI에 남은 크레딧이 있는지 먼저 보세요. 크레딧이 있다면 키를 다시 복사해서 넣어 보세요. 키 이름을 넣는 실수가 많아요.</p>
+  </details>
+  <details>
+    <summary>소라(Sora)가 안 돼요</summary>
+    <p>OpenAI가 2026년 9월 24일에 소라 API를 종료했어요. 목록에 보여도 안 될 수 있으니 클링이나 Veo 같은 다른 모델을 고르세요.</p>
+  </details>
+  <details>
+    <summary>Local 엔진이 안 켜져요</summary>
+    <p>윈도우라면 <b>Settings → Local Models</b>에서 <b>Repair Engine</b>을 눌러 다시 설치하세요.</p>
+  </details>
+  <details>
+    <summary>설치하기가 부담스러워요</summary>
+    <p>설치 없이 <a href="https://muapi.ai/open-generative-ai" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">웹 버전</a>을 써도 돼요. 가입이 필요하고, 내 컴퓨터로 돌리는 무료 모델은 쓸 수 없어요.</p>
+  </details>
+  <details>
+    <summary>만든 영상을 광고에 써도 되나요?</summary>
+    <p>프로그램은 MIT 라이선스지만 영상의 사용 조건은 모델마다 달라요. 고른 모델의 약관과 올리는 곳의 AI 표시 규칙을 확인하세요. 다른 사람의 얼굴이나 목소리는 허락 없이 쓰지 마세요.</p>
+  </details>
+  <p style="font-size:14px;opacity:.8">설치 순서와 기능은 <a href="https://github.com/Anil-matcha/Open-Generative-AI" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">공식 깃허브 안내</a>(2.1.0 버전, 2026년 12월 17일 확인)를 기준으로 정리했어요. 크리브먼트는 이 프로그램과 제휴 관계가 없어요.</p>
+  <div class="doc-end">
+    <div class="box box-brand" id="subscribe">
+      <strong class="title">✉️ 새 자료를 메일로 받아 보세요</strong>
+      <p>새 자료가 올라오면 평일 아침·저녁에 메일로 알려 드려요. 언제든 메일 맨 아래에서 구독을 취소할 수 있어요.</p>
+      <form id="sub-form" action="https://00d49327.sibforms.com/serve/MUIFAKitRWD2tUoDhjtOD8_VD1tJlzEdtKouxXqhpwdKLQsL47fAO1wRtTKJnCUXgPG5eYa5xUT_RRMWfu85OCKQXmIw7zeSTnN6cwQ1Hjn1_6Woc41VGUfJIeLHs2bSTYdMHpMNix9_H-0cg34ssryg0j0XxVi56IbXKHNkBUw3Y1jpZQqGdhtyoJPStxWINLa6YfXXBP6LvoBptA==" method="POST" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <input type="email" name="EMAIL" required placeholder="이메일 주소" autocomplete="email" style="flex:1;min-width:180px;padding:12px 14px;border:1px solid #ccc;border-radius:10px;font-size:15px">
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="display:none">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button class="btn btn-brand" type="submit">무료 구독하기</button>
+      </form>
+      <label style="display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:13px;opacity:.85"><input type="checkbox" id="sub-agree" style="margin-top:3px"> 새 자료 안내 메일을 받는 데 동의해요. (이메일 주소만 받고, 메일 발송에만 써요)</label>
+      <p id="sub-msg" style="margin-top:8px;font-size:14px;font-weight:700"></p>
+    </div>
+    <script>
+    (function(){
+      var f=document.getElementById('sub-form'), m=document.getElementById('sub-msg');
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(!document.getElementById('sub-agree').checked){m.textContent='메일 수신 동의에 체크해 주세요.';return;}
+        var d=new FormData(f); d.append('isAjax','1');
+        m.textContent='저장 중이에요…';
+        fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){
+          m.textContent='구독 완료! 새 자료가 올라오면 메일로 알려 드릴게요.'; f.reset();
+        }).catch(function(){ m.textContent='구독이 저장되지 않았어요. 잠시 뒤 다시 시도해 주세요.'; });
+      });
+    })();
+    </script>
+    <div class="box box-brand">
+      <strong class="title">📩 다음 자료 받기</strong>
+      <p>인스타 <b>@creabment</b>를 팔로우해 두세요. 자주 새로, 바로 따라 하는 AI 활용법을 올려요.</p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">💬 같이 이야기 나눠요</strong>
+      <p>AI로 인스타를 키우는 사람들이 모인 카톡방이 있어요. 새 자료와 강의 소식도 여기에 먼저 알려 드려요.</p>
+      <p style="margin-top:12px"><a class="btn btn-brand" href="https://open.kakao.com/o/gIlsJA0i" target="_blank" rel="noopener">카톡방 들어오기</a></p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">🎬 직접 하기 어렵다면</strong>
+      <p>숏폼 기획·편집 대행도 하고 있어요. <a href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">카카오톡 채널로 "대행 문의"</a>라고 보내 주세요.</p>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 크리브먼트 · Creator Brand Movement</span>
+    <span><a href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@creabment" target="_blank" rel="noopener">YouTube</a></span>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=1209b"></script>
+<a class="sub-bar" id="sub-bar" href="#subscribe">✉️ 새 자료 메일로 받기 <span class="b">무료 구독</span></a>
+<style>
+.sub-bar{position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto;background:#0b0b0b;color:#fff;border-radius:999px;padding:10px 10px 10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-weight:700;font-size:14px;text-decoration:none;transition:opacity .25s,transform .25s}
+.sub-bar .b{background:#f21d24;border-radius:999px;padding:9px 16px;font-size:13px;white-space:nowrap}
+.sub-bar.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById('sub-bar'), box=document.getElementById('subscribe');
+  if(!bar||!box) return;
+  try{ if(localStorage.getItem('crb-subscribed')) { bar.remove(); return; } }catch(e){}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle('hide', e.isIntersecting); }); }).observe(box);
+  }
+  var f=document.getElementById('sub-form');
+  if(f) f.addEventListener('submit',function(){ setTimeout(function(){
+    var m=document.getElementById('sub-msg');
+    if(m && m.textContent.indexOf('구독 완료')===0){ try{localStorage.setItem('crb-subscribed','1')}catch(e){} bar.remove(); }
+  },2500); });
+})();
+</script>
+</body>
+</html>
