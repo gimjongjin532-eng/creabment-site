@@ -16,6 +16,15 @@
 <meta name="description" content="클로드에 힉스필드를 연결하고, 제품 사진 한 장으로 콘티와 10초 광고 영상을 만드는 순서, 실제로 쓴 크레딧, 복사용 프롬프트.">
 <link rel="stylesheet" href="../assets/style.css?v=1209b">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 8px}
+.ba figure,.sc figure{margin:0}
+.ba img,.ba video,.sc img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#111}
+.ba figcaption{margin-top:8px;font-size:14px;font-weight:700;text-align:center}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 8px}
+.sc figcaption{margin-top:6px;font-size:13px;text-align:center}
+@media(max-width:560px){.sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.sc figure{flex:0 0 40%;scroll-snap-align:start}}
+</style>
 </head>
 <body>
 
@@ -42,9 +51,16 @@
     <p>클로드에 <b>힉스필드(Higgsfield)</b>를 연결하고, 제품 사진 한 장으로 <b>콘티 5장면 → 10초 세로 광고 영상</b>을 만드는 순서예요. 영상에 나온 헤어토닉 광고를 만들 때 실제로 밟은 과정과, 그대로 붙여넣는 프롬프트를 담았어요.</p>
   </div>
 
+  <h2 id="result">👀 결과물 먼저 보기</h2>
+  <div class="ba">
+    <figure><img src="../assets/mat/higgsfield-product-ad/photo.jpg" alt="휴대폰으로 찍은 헤어토닉 사진" width="640" height="1137"><figcaption>넣은 사진 1장</figcaption></figure>
+    <figure><video src="../assets/mat/higgsfield-product-ad/ad.mp4" poster="../assets/mat/higgsfield-product-ad/ad.jpg" controls playsinline preload="none" aria-label="완성된 10초 헤어토닉 광고 영상"></video><figcaption>나온 10초 광고 (AI 영상)</figcaption></figure>
+  </div>
+
   <nav class="toc">
     <strong>목차</strong>
     <ol>
+      <li><a href="#result">결과물 먼저 보기</a></li>
       <li><a href="#prep">준비물과 비용</a></li>
       <li><a href="#s1">제품 사진 찍기</a></li>
       <li><a href="#s2">클로드에 힉스필드 연결하기</a></li>
@@ -109,6 +125,15 @@
 - 효능을 약속하는 장면이나 문구는 빼기
 
 콘티를 먼저 보여 주고, 내가 좋다고 하면 힉스필드로 장면마다 9:16 이미지를 1장씩 만들어 줘. 만들기 전에 크레딧이 얼마나 드는지 알려 줘.</pre>
+  </div>
+
+  <p>이렇게 나왔어요. 이 5장이 위 영상의 바탕이에요.</p>
+  <div class="sc">
+    <figure><img src="../assets/mat/higgsfield-product-ad/scene1.jpg" alt="콘티 1번 장면: 재질 가까이" width="480" height="853" loading="lazy"><figcaption>1. 재질 가까이</figcaption></figure>
+    <figure><img src="../assets/mat/higgsfield-product-ad/scene2.jpg" alt="콘티 2번 장면: 자연 배경" width="480" height="853" loading="lazy"><figcaption>2. 자연 배경</figcaption></figure>
+    <figure><img src="../assets/mat/higgsfield-product-ad/scene3.jpg" alt="콘티 3번 장면: 물 튀는 컷" width="480" height="853" loading="lazy"><figcaption>3. 물 튀는 컷</figcaption></figure>
+    <figure><img src="../assets/mat/higgsfield-product-ad/scene4.jpg" alt="콘티 4번 장면: 노즐 움직임" width="480" height="853" loading="lazy"><figcaption>4. 노즐 움직임</figcaption></figure>
+    <figure><img src="../assets/mat/higgsfield-product-ad/scene5.jpg" alt="콘티 5번 장면: 마무리" width="480" height="853" loading="lazy"><figcaption>5. 마무리</figcaption></figure>
   </div>
 
   <h2 id="s4"><span class="step">4</span>영상 만들기</h2>
