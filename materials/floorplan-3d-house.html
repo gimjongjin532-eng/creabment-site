@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평면도로 3D 집 만들기 가이드 · 크리브먼트</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="크리브먼트">
+<meta property="og:title" content="평면도로 3D 집 만들기 가이드 · 크리브먼트">
+<meta property="og:description" content="평면도 사진 한 장을 3D 집으로 바꾸는 순서와 복사해서 쓰는 지시문이에요.">
+<meta property="og:url" content="https://creabment.com/materials/floorplan-3d-house.html">
+<meta property="og:image" content="https://creabment.com/assets/img/og-creabment.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="평면도 사진 한 장을 3D 집으로 바꾸는 순서와 복사해서 쓰는 지시문이에요.">
+<link rel="stylesheet" href="../assets/style.css?v=1209b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="크리브먼트 메인 화면"><img src="../assets/img/logo-creabment-white.png" alt="CREABMENT" width="1054" height="175"></a>
+    <nav class="nav">
+      <a href="../materials.html">자료실</a>
+      <a class="hide-sm" href="../index.html#service">대행</a>
+      <a class="btn btn-brand btn-sm" href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<article class="doc">
+  <div class="breadcrumb"><a href="../materials.html">자료실</a> / 평면도로 3D 집 만들기 가이드</div>
+  <span class="tag">AI 활용</span>
+  <h1>평면도 한 장으로<br>3D 집 만들기</h1>
+  <div class="meta">크리브먼트 · 2026.12.25</div>
+
+  <div class="box box-brand">
+    <strong class="title">🎯 이 자료로 얻는 것</strong>
+    <p>평면도 사진을 <b>돌아다닐 수 있는 3D 집</b>, <b>고칠 수 있는 스케치업 파일</b>, <b>사진 같은 그림과 영상</b>으로 바꾸는 순서와 지시문이에요.</p>
+  </div>
+  <div class="box box-info">
+    <p>ℹ️ <b>1단계만 해도</b> 3D 집을 볼 수 있어요. 2단계와 3단계는 필요할 때만 하세요.</p>
+  </div>
+
+  <h2 id="ready">🧰 준비물</h2>
+  <ul>
+    <li><b>클로드 계정</b></li>
+    <li><b>평면도 사진 한 장</b>: 분양 안내 그림, 부동산 사진, 냅킨에 그린 그림도 괜찮아요. 방 이름과 문 자리가 보이면 좋아요.</li>
+    <li><b>실제 길이 하나</b>: "거실 가로 4.2m"처럼 한 곳만 적어 줘도 크기를 맞추기 쉬워요.</li>
+    <li>2단계: 스케치업(Trimble) 계정</li>
+    <li>3단계: 힉스필드 계정. 그림과 영상을 만들려면 유료 요금제가 필요해요.</li>
+  </ul>
+
+  <h2 id="s1"><span class="step">1</span>돌아다닐 수 있는 3D 집 만들기</h2>
+  <p>클로드 채팅창에 평면도 사진을 첨부하고 아래 글을 붙여 넣으세요.</p>
+  <img src="../assets/mat/floorplan-3d-house/house.webp" alt="평면도가 가구까지 놓인 3D 집으로 바뀌는 그림" width="400" height="456" loading="lazy" style="display:block;width:68%;max-width:300px;height:auto;margin:14px auto;border-radius:16px">
+  <div class="prompt">
+    <div class="prompt-head"><span>영상 속 지시문</span><button class="copy-btn" type="button">복사</button></div>
+<pre>이 평면도를 각 방에 가구까지 배치해서
+직접 돌아다녀 볼 수 있는 3D 모델로 만들어줘.</pre>
+  </div>
+  <p>더 정확하게 만들고 싶으면 이걸 쓰세요. 대괄호 안만 내 집에 맞게 바꾸면 돼요. 아티팩트는 클로드가 만든 결과를 채팅 옆에서 바로 열어 보는 화면이에요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>자세한 지시문</span><button class="copy-btn" type="button">복사</button></div>
+<pre>첨부한 평면도를 보고, 채팅창에서 바로 열리는 3D 집을 아티팩트로 만들어줘.
+
+- 만들기 전에 방 이름, 문, 창문을 어떻게 읽었는지 먼저 목록으로 보여줘. 안 보이는 곳은 추측하지 말고 물어봐.
+- 기준 길이: [거실 가로 4.2m]. 나머지는 이 길이에 맞춰줘.
+- 벽 높이는 2.4m, 문과 창문은 평면도 자리 그대로.
+- 방마다 어울리는 가구를 놓고, 문 앞과 지나다니는 길은 비워줘.
+- 위에서 내려다보기와 사람 눈높이로 걸어 다니기, 두 가지로 볼 수 있게 해줘.
+- 컴퓨터는 키보드와 마우스, 휴대폰은 손가락으로 움직이게 해줘.</pre>
+  </div>
+  <p>클로드가 방 목록을 먼저 보여 주면, 틀린 곳을 알려 주거나 "맞아, 만들어줘"라고 답하세요. 다 만든 뒤 마음에 안 드는 곳은 한 가지씩 말하면 돼요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>고칠 때</span><button class="copy-btn" type="button">복사</button></div>
+<pre>소파를 창문 쪽 벽으로 옮기고, 주방과 거실 사이 벽을 없애줘.
+나머지는 그대로 둬.</pre>
+  </div>
+
+  <h2 id="s2"><span class="step">2</span>스케치업에서 고칠 수 있는 파일로 받기</h2>
+  <p>스케치업은 건축과 인테리어에서 많이 쓰는 3D 프로그램이에요. 클로드에 연결하면 스케치업 파일(.skp)로 받을 수 있어요. 커넥터는 클로드에 다른 프로그램을 연결하는 기능이에요.</p>
+  <img src="../assets/mat/floorplan-3d-house/sketchup.webp" alt="스케치업 파일로 벽 높이와 가구를 고치는 그림" width="400" height="456" loading="lazy" style="display:block;width:68%;max-width:300px;height:auto;margin:14px auto;border-radius:16px">
+  <p><b>연결하기 (처음 한 번)</b></p>
+  <ul>
+    <li>클로드 왼쪽 메뉴에서 <b>사용자 지정(Customize)</b> → <b>커넥터(Connectors)</b>를 여세요.</li>
+    <li><b>SketchUp</b>을 검색해서 추가하고 <b>연결(Connect)</b>을 누르세요.</li>
+    <li>스케치업(Trimble) 계정으로 로그인하면 끝이에요.</li>
+  </ul>
+  <p>그다음 평면도 사진을 첨부하고 이렇게 시키세요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>영상 속 지시문</span><button class="copy-btn" type="button">복사</button></div>
+<pre>이 평면도를 스케치업에서 열고
+수정할 수 있는 3D 모델로 만들어줘.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>자세한 지시문</span><button class="copy-btn" type="button">복사</button></div>
+<pre>첨부한 평면도로 스케치업 파일(.skp)을 만들어줘.
+
+- 단위는 미터법(mm)으로 해줘.
+- 기준 길이: [거실 가로 4,200mm], 벽 높이 2,400mm, 벽 두께 150mm.
+- 벽, 바닥, 문, 창문, 가구를 따로 고칠 수 있게 나누고 이름을 붙여줘.
+- 다 만들면 내려받을 수 있는 파일로 줘.</pre>
+  </div>
+  <ul>
+    <li>클로드는 따로 말하지 않으면 <b>인치</b>로 만들어요. 그래서 "미터법"이라고 꼭 적어 주세요.</li>
+    <li>무료로 <b>30개</b>까지 만들 수 있고, 더 만들려면 스케치업 유료 구독이 필요해요.</li>
+    <li>파일은 클로드에 남지 않아요. <b>만들자마자 내려받으세요.</b></li>
+    <li>내려받은 파일은 스케치업에서 직접 고치세요. 클로드에게 고쳐 달라고 하면 새 파일로 다시 만들어 줘요.</li>
+  </ul>
+  <p><a href="https://help.sketchup.com/en/sketchup-claude-connector" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">스케치업 공식 안내 (영어)</a></p>
+
+  <h2 id="s3"><span class="step">3</span>사진 같은 그림과 둘러보는 영상 만들기</h2>
+  <p>힉스필드는 그림과 영상을 만드는 AI예요. 1단계에서 만든 3D 집 화면을 캡처해서 <b>클로드 채팅창에 첨부</b>하고, 아래 글을 붙여 넣으세요. 크레딧은 힉스필드에서 그림과 영상을 만들 때 쓰는 포인트예요.</p>
+  <img src="../assets/mat/floorplan-3d-house/render.webp" alt="회색 3D 거실이 실제 사진처럼 바뀌는 그림" width="400" height="456" loading="lazy" style="display:block;width:68%;max-width:300px;height:auto;margin:14px auto;border-radius:16px">
+  <p><b>연결하기 (처음 한 번)</b></p>
+  <ul>
+    <li><b>사용자 지정(Customize)</b> → <b>커넥터(Connectors)</b> → <b>추가(+)</b> → <b>맞춤 커넥터 추가(Add custom connector)</b>를 누르세요.</li>
+    <li>이름은 Higgsfield, 주소는 아래 것을 붙여 넣고 힉스필드 계정으로 로그인하세요.</li>
+  </ul>
+  <div class="prompt">
+    <div class="prompt-head"><span>커넥터 주소</span><button class="copy-btn" type="button">복사</button></div>
+<pre>https://mcp.higgsfield.ai/mcp</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>거실을 사진처럼</span><button class="copy-btn" type="button">복사</button></div>
+<pre>첨부한 3D 거실 화면을 힉스필드로 실제 사진처럼 렌더링해줘.
+벽, 창문, 가구 자리는 그대로 두고 재질과 빛만 실제처럼 바꿔줘.
+오후 햇빛이 창문으로 들어오는 따뜻한 느낌으로 해줘.
+크레딧이 얼마나 드는지 먼저 알려주고, 내가 좋다고 하면 만들어줘.</pre>
+  </div>
+  <p>집 전체 영상은 방마다 화면을 하나씩 캡처해서 위처럼 사진으로 바꾼 다음, 그 사진들을 모두 첨부하고 시키세요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>집 전체를 둘러보는 영상</span><button class="copy-btn" type="button">복사</button></div>
+<pre>첨부한 방 사진들을 거실 → 주방 → 방 → 욕실 순서로 이어서
+집 전체를 천천히 걸어서 둘러보는 영상을 힉스필드로 만들어줘. 세로 9:16, 방마다 5초.
+가구와 벽은 바뀌지 않게 하고, 크레딧이 얼마나 드는지 먼저 알려줘.</pre>
+  </div>
+
+  <h2 id="note">⚠️ 꼭 알아두세요</h2>
+  <ul>
+    <li>AI가 평면도를 읽고 만든 거라 <b>길이가 실제와 다를 수 있어요.</b> 공사나 계약에 쓰기 전에는 꼭 직접 재고 전문가에게 확인하세요.</li>
+    <li>벽을 없애거나 구조를 바꾸는 일은 건축 전문가의 확인이 필요해요.</li>
+    <li>평면도에 이름, 주소, 동·호수가 있으면 가리고 올리세요.</li>
+    <li>이 페이지의 그림은 설명을 위해 만든 <b>예시 그림</b>이에요. 결과는 평면도마다 달라요.</li>
+    <li>요금과 메뉴 이름은 바뀔 수 있어요. (2026년 12월 25일 확인)</li>
+  </ul>
+
+  <div class="doc-end">
+    <div class="box box-brand" id="subscribe">
+      <strong class="title">✉️ 새 자료를 메일로 받아 보세요</strong>
+      <p>새 자료가 올라오면 평일 아침·저녁에 메일로 알려 드려요. 언제든 메일 맨 아래에서 구독을 취소할 수 있어요.</p>
+      <form id="sub-form" action="https://00d49327.sibforms.com/serve/MUIFAKitRWD2tUoDhjtOD8_VD1tJlzEdtKouxXqhpwdKLQsL47fAO1wRtTKJnCUXgPG5eYa5xUT_RRMWfu85OCKQXmIw7zeSTnN6cwQ1Hjn1_6Woc41VGUfJIeLHs2bSTYdMHpMNix9_H-0cg34ssryg0j0XxVi56IbXKHNkBUw3Y1jpZQqGdhtyoJPStxWINLa6YfXXBP6LvoBptA==" method="POST" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <input type="email" name="EMAIL" required placeholder="이메일 주소" autocomplete="email" style="flex:1;min-width:180px;padding:12px 14px;border:1px solid #ccc;border-radius:10px;font-size:15px">
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="display:none">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button class="btn btn-brand" type="submit">무료 구독하기</button>
+      </form>
+      <label style="display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:13px;opacity:.85"><input type="checkbox" id="sub-agree" style="margin-top:3px"> 새 자료 안내 메일을 받는 데 동의해요. (이메일 주소만 받고, 메일 발송에만 써요)</label>
+      <p id="sub-msg" style="margin-top:8px;font-size:14px;font-weight:700"></p>
+    </div>
+    <script>
+    (function(){
+      var f=document.getElementById('sub-form'), m=document.getElementById('sub-msg');
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(!document.getElementById('sub-agree').checked){m.textContent='메일 수신 동의에 체크해 주세요.';return;}
+        var d=new FormData(f); d.append('isAjax','1');
+        m.textContent='저장 중이에요…';
+        fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){
+          m.textContent='구독 완료! 새 자료가 올라오면 메일로 알려 드릴게요.'; f.reset();
+        }).catch(function(){ m.textContent='구독이 저장되지 않았어요. 잠시 뒤 다시 시도해 주세요.'; });
+      });
+    })();
+    </script>
+    <div class="box box-brand">
+      <strong class="title">📩 다음 자료 받기</strong>
+      <p>인스타 <b>@creabment</b>를 팔로우해 두세요. 바로 따라 할 수 있는 AI 활용법을 자주 올려요.</p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">💬 같이 이야기 나눠요</strong>
+      <p>AI로 인스타를 키우는 사람들이 모인 카톡방이 있어요. 새 자료와 강의 소식도 여기에 먼저 알려 드려요.</p>
+      <p style="margin-top:12px"><a class="btn btn-brand" href="https://open.kakao.com/o/gIlsJA0i" target="_blank" rel="noopener">카톡방 들어오기</a></p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">🎬 직접 하기 어렵다면</strong>
+      <p>숏폼 기획·편집 대행도 하고 있어요. <a href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">카카오톡 채널로 "대행 문의"</a>라고 보내 주세요.</p>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 크리브먼트 · Creator Brand Movement</span>
+    <span><a href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@creabment" target="_blank" rel="noopener">YouTube</a></span>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=1209b"></script>
+<a class="sub-bar" id="sub-bar" href="#subscribe">✉️ 새 자료 메일로 받기 <span class="b">무료 구독</span></a>
+<style>
+.sub-bar{position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto;background:#0b0b0b;color:#fff;border-radius:999px;padding:10px 10px 10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-weight:700;font-size:14px;text-decoration:none;transition:opacity .25s,transform .25s}
+.sub-bar .b{background:#f21d24;border-radius:999px;padding:9px 16px;font-size:13px;white-space:nowrap}
+.sub-bar.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById('sub-bar'), box=document.getElementById('subscribe');
+  if(!bar||!box) return;
+  try{ if(localStorage.getItem('crb-subscribed')) { bar.remove(); return; } }catch(e){}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle('hide', e.isIntersecting); }); }).observe(box);
+  }
+  var f=document.getElementById('sub-form');
+  if(f) f.addEventListener('submit',function(){ setTimeout(function(){
+    var m=document.getElementById('sub-msg');
+    if(m && m.textContent.indexOf('구독 완료')===0){ try{localStorage.setItem('crb-subscribed','1')}catch(e){} bar.remove(); }
+  },2500); });
+})();
+</script>
+</body>
+</html>
