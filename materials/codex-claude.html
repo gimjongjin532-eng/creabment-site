@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT 코덱스에 클로드 연결하는 3단계 · 크리브먼트</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="크리브먼트">
+<meta property="og:title" content="GPT 코덱스에 클로드 연결하는 3단계 · 크리브먼트">
+<meta property="og:description" content="코덱스 안에서 클로드에게 일을 시키는 방법이에요. 복사해서 쓰는 설치 명령어와 프롬프트 5개가 있어요.">
+<meta property="og:url" content="https://creabment.com/materials/codex-claude.html">
+<meta property="og:image" content="https://creabment.com/assets/img/og-creabment.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="코덱스 안에서 클로드에게 일을 시키는 방법이에요. 복사해서 쓰는 설치 명령어와 프롬프트 5개가 있어요.">
+<link rel="stylesheet" href="../assets/style.css?v=1209b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>.doc pre,.doc li b{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"clig" 0,"dlig" 0}.doc pre{font-family:Consolas,"SF Mono",Menlo,"Noto Sans KR","Apple SD Gothic Neo",monospace}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="크리브먼트 메인 화면"><img src="../assets/img/logo-creabment-white.png" alt="CREABMENT" width="1054" height="175"></a>
+    <nav class="nav">
+      <a href="../materials.html">자료실</a>
+      <a class="hide-sm" href="../index.html#service">대행</a>
+      <a class="btn btn-brand btn-sm" href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<article class="doc">
+  <div class="breadcrumb"><a href="../materials.html">자료실</a> / GPT 코덱스에 클로드 연결하는 3단계</div>
+  <span class="tag">AI 자동화</span>
+  <h1>GPT 코덱스에<br>클로드 연결하는 3단계</h1>
+  <div class="meta">크리브먼트 · 2026.12.30</div>
+
+  <div class="box box-brand">
+    <strong class="title">🎯 이 자료로 얻는 것</strong>
+    <p>GPT 코덱스 창 하나에서 <b>클로드에게 일을 시키는 방법</b>이에요. 설치 명령어와 프롬프트를 그대로 복사해서 쓰세요.</p>
+  </div>
+  <div class="box box-info">
+    <p>ℹ️ 센드버드가 무료로 공개한 플러그인 <b>cc-plugin-codex</b>를 써요. OpenAI나 클로드의 공식 제품은 아니에요.</p>
+  </div>
+
+  <h2 id="result">결과 먼저 보기</h2>
+  <p>크리브먼트 노트북의 코덱스에서 직접 점검한 화면이에요. <b>Status: ready</b>가 나오면 연결된 거예요.</p>
+  <img src="../assets/mat/codex-claude/result.webp" alt="코덱스에서 Status: ready가 나온 실제 화면" width="900" height="583" loading="lazy" style="display:block;width:100%;max-width:460px;height:auto;margin:14px auto;border-radius:16px;border:1px solid var(--line)">
+
+  <h2 id="s1"><span class="step">1</span>설치하고 로그인하기</h2>
+  <ul>
+    <li><b>코덱스</b>: ChatGPT 앱을 열고 왼쪽 위 <b>ChatGPT</b> 글씨를 눌러 <b>Codex</b>로 바꿔요.</li>
+    <li><b>Node.js</b>: <a href="https://nodejs.org/ko" style="color:var(--brand);font-weight:700" target="_blank" rel="noopener">nodejs.org</a>에서 받아 설치해요. 18 이상이면 돼요.</li>
+    <li><b>클로드 코드</b>: 터미널을 열고 아래 두 줄을 한 줄씩 실행해요. 브라우저가 열리면 내 클로드 계정으로 승인하세요.</li>
+  </ul>
+  <div class="prompt">
+    <div class="prompt-head"><span>클로드 코드 설치와 로그인</span><button class="copy-btn" type="button">복사</button></div>
+<pre>npm install -g @anthropic-ai/claude-code
+claude auth login</pre>
+  </div>
+  <div class="box box-info">
+    <p>ℹ️ 클로드 <b>앱</b>에 로그인돼 있어도 터미널용 클로드 코드는 <b>한 번 더 로그인</b>해야 해요.</p>
+  </div>
+
+  <h2 id="s2"><span class="step">2</span>명령어 두 줄 붙여 넣기</h2>
+  <p>터미널에 한 줄씩 붙여 넣고 엔터를 누르세요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>플러그인 설치 명령어</span><button class="copy-btn" type="button">복사</button></div>
+<pre>codex plugin marketplace add sendbird/codex-marketplace
+codex plugin add cc@sendbird</pre>
+  </div>
+  <img src="../assets/mat/codex-claude/quick.webp" alt="플러그인 공식 설명의 설치 명령어 화면" width="1000" height="731" loading="lazy" style="display:block;width:100%;max-width:460px;height:auto;margin:14px auto;border-radius:16px;border:1px solid var(--line)">
+  <ul>
+    <li><b>codex를 찾을 수 없다</b>고 나오면 아래 명령으로 터미널용 코덱스를 먼저 설치하세요. ChatGPT 앱만 깔면 이 명령이 없을 수 있어요.</li>
+  </ul>
+  <div class="prompt">
+    <div class="prompt-head"><span>터미널용 코덱스 설치</span><button class="copy-btn" type="button">복사</button></div>
+<pre>npm install -g @openai/codex
+codex login</pre>
+  </div>
+
+  <h2 id="s3"><span class="step">3</span>코덱스에서 확인하기</h2>
+  <ul>
+    <li>ChatGPT 앱을 <b>완전히 껐다가</b> 다시 켜요.</li>
+    <li>코덱스 입력창에 아래 글을 넣고, 위에 뜨는 <b>Claude Code Setup</b>을 골라 보내요. 맨 앞은 슬래시가 아니라 <b>달러 표시($)</b>예요.</li>
+    <li>다시 켜라는 안내가 나오면 앱을 한 번 더 껐다 켜고 같은 명령을 보내요.</li>
+  </ul>
+  <div class="prompt">
+    <div class="prompt-head"><span>연결 확인</span><button class="copy-btn" type="button">복사</button></div>
+<pre>$cc:setup</pre>
+  </div>
+  <img src="../assets/mat/codex-claude/input.webp" alt="코덱스 입력창에 $cc:setup을 넣은 실제 화면" width="900" height="277" loading="lazy" style="display:block;width:100%;max-width:460px;height:auto;margin:14px auto;border-radius:16px;border:1px solid var(--line)">
+
+  <h2 id="s4"><span class="step">4</span>실전 프롬프트 5개</h2>
+  <p>상세페이지를 만드는 순서예요. [ ] 안만 내 것으로 바꾸세요. 먼저 연습용 폴더를 하나 만들고 코덱스에서 그 폴더를 고른 뒤 시작하세요.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span>① 기획은 GPT에게</span><button class="copy-btn" type="button">복사</button></div>
+<pre>[제품 이름] 상세페이지를 기획해서 plan.md로 저장해 줘.
+고객은 [누구]이고, 장점은 [장점 3개]야.
+첫 문장, 장점 순서, 마무리 문장을 정해 줘.
+확인되지 않은 효과나 숫자는 넣지 마.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>② 작업은 클로드에게</span><button class="copy-btn" type="button">복사</button></div>
+<pre>$cc:rescue --wait plan.md 기획에 맞춰 상세페이지 글을 써서 page.md로 저장해 줘. 기획에 없는 효과나 숫자는 넣지 마.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>③ 검토는 다시 GPT에게</span><button class="copy-btn" type="button">복사</button></div>
+<pre>클로드가 쓴 page.md를 plan.md와 비교해서 검토해 줘.
+1. 기획과 다른 곳
+2. 근거 없이 부풀린 말
+3. 어색한 문장
+고칠 문장과 바꿀 문장을 표로 보여 줘. 파일은 아직 고치지 마.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>④ 오래 걸리는 일은 뒤에서</span><button class="copy-btn" type="button">복사</button></div>
+<pre>$cc:rescue --background plan.md를 바탕으로 광고 문구 20개를 써서 ads.md로 저장해 줘. 서로 겹치는 표현은 빼 줘.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span>⑤ 끝났는지 보고 결과 열기</span><button class="copy-btn" type="button">복사</button></div>
+<pre>$cc:status
+$cc:result</pre>
+  </div>
+  <h2 id="sample">②를 보내면 이런 글이 나와요</h2>
+  <p>연습용 머그컵 기획을 주고 클로드에게 맡겨 본 실제 글의 앞부분이에요.</p>
+  <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+    <strong class="title">키보드 옆에 둔 컵, 넘어질까 걱정한 적 있으신가요?</strong>
+    <p>화상회의 중에 자료를 집으려고 손을 뻗다가, 컵을 보고 멈칫하는 순간. 노트북과 서류, 커피가 한 책상에 모이는 재택근무 날이면 낯설지 않은 장면입니다.</p>
+  </div>
+  <ul>
+    <li>코덱스가 <b>실행해도 되는지 물으면</b> 내용을 보고 허용하세요. 막혀 있으면 로그인했는데도 "not authenticated"라고 나올 수 있어요.</li>
+    <li>④를 맡겨 두고 같은 창에서 GPT와 다른 일을 해도 돼요. 멈추고 싶으면 <b>$cc:cancel</b>을 보내세요.</li>
+    <li>⑤는 두 줄을 <b>한 줄씩 따로</b> 보내세요.</li>
+  </ul>
+
+  <h2 id="note">⚠️ 꼭 알아두세요</h2>
+  <ul>
+    <li>클로드가 하는 일은 <b>내 클로드 사용량</b>에서, GPT가 하는 일은 <b>내 ChatGPT 사용량</b>에서 나가요.</li>
+    <li>$cc:rescue는 고른 폴더의 <b>파일을 고칠 수 있어요.</b> 중요한 폴더는 먼저 복사해 두세요.</li>
+    <li>$cc:setup은 플러그인이 코덱스 안에서 자동으로 실행되도록 <b>허용</b>해요. 만든 곳을 믿을 수 있을 때만 쓰세요.</li>
+    <li>공식 설명에는 윈도우용 코덱스가 아직 <b>시험 단계</b>라고 적혀 있어요. 크리브먼트 윈도우 노트북에서는 연결까지 확인했어요.</li>
+    <li>비밀번호, 고객 정보, API 키가 든 파일은 맡기지 마세요.</li>
+    <li>지우고 싶으면 터미널에서 <b>codex plugin remove cc@sendbird</b>를 실행하세요.</li>
+  </ul>
+  <p><a href="https://github.com/sendbird/cc-plugin-codex" style="color:var(--brand);font-weight:700" target="_blank" rel="noopener">플러그인 공식 설명 보기</a> (2026년 12월 29일 확인)</p>
+
+  <div class="doc-end">
+    <div class="box box-brand" id="subscribe">
+      <strong class="title">✉️ 새 자료를 메일로 받아 보세요</strong>
+      <p>새 자료가 올라오면 평일 아침·저녁에 메일로 알려 드려요. 언제든 메일 맨 아래에서 구독을 취소할 수 있어요.</p>
+      <form id="sub-form" action="https://00d49327.sibforms.com/serve/MUIFAKitRWD2tUoDhjtOD8_VD1tJlzEdtKouxXqhpwdKLQsL47fAO1wRtTKJnCUXgPG5eYa5xUT_RRMWfu85OCKQXmIw7zeSTnN6cwQ1Hjn1_6Woc41VGUfJIeLHs2bSTYdMHpMNix9_H-0cg34ssryg0j0XxVi56IbXKHNkBUw3Y1jpZQqGdhtyoJPStxWINLa6YfXXBP6LvoBptA==" method="POST" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <input type="email" name="EMAIL" required placeholder="이메일 주소" autocomplete="email" style="flex:1;min-width:180px;padding:12px 14px;border:1px solid #ccc;border-radius:10px;font-size:15px">
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="display:none">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button class="btn btn-brand" type="submit">무료 구독하기</button>
+      </form>
+      <label style="display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:13px;opacity:.85"><input type="checkbox" id="sub-agree" style="margin-top:3px"> 새 자료 안내 메일을 받는 데 동의해요. (이메일 주소만 받고, 메일 발송에만 써요)</label>
+      <p id="sub-msg" style="margin-top:8px;font-size:14px;font-weight:700"></p>
+    </div>
+    <script>
+    (function(){
+      var f=document.getElementById('sub-form'), m=document.getElementById('sub-msg');
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(!document.getElementById('sub-agree').checked){m.textContent='메일 수신 동의에 체크해 주세요.';return;}
+        var d=new FormData(f); d.append('isAjax','1');
+        m.textContent='저장 중이에요…';
+        fetch(f.action,{method:'POST',body:d,mode:'no-cors'}).then(function(){
+          m.textContent='구독 완료! 새 자료가 올라오면 메일로 알려 드릴게요.'; f.reset();
+        }).catch(function(){ m.textContent='구독이 저장되지 않았어요. 잠시 뒤 다시 시도해 주세요.'; });
+      });
+    })();
+    </script>
+    <div class="box box-brand">
+      <strong class="title">📩 다음 자료 받기</strong>
+      <p>인스타 <b>@creabment</b>를 팔로우해 두세요. 자주 새로, 바로 따라 하는 AI 활용법을 올려요.</p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">💬 같이 이야기 나눠요</strong>
+      <p>AI로 인스타를 키우는 사람들이 모인 카톡방이 있어요. 새 자료와 강의 소식도 여기에 먼저 알려 드려요.</p>
+      <p style="margin-top:12px"><a class="btn btn-brand" href="https://open.kakao.com/o/gIlsJA0i" target="_blank" rel="noopener">카톡방 들어오기</a></p>
+    </div>
+    <div class="box" style="background:var(--bg-2);border:1px solid var(--line)">
+      <strong class="title">🎬 직접 하기 어렵다면</strong>
+      <p>숏폼 기획·편집 대행도 하고 있어요. <a href="https://pf.kakao.com/_xjAxgeX/chat" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">카카오톡 채널로 "대행 문의"</a>라고 보내 주세요.</p>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 크리브먼트 · Creator Brand Movement</span>
+    <span><a href="https://www.instagram.com/creabment/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@creabment" target="_blank" rel="noopener">YouTube</a></span>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=1209b"></script>
+<a class="sub-bar" id="sub-bar" href="#subscribe">✉️ 새 자료 메일로 받기 <span class="b">무료 구독</span></a>
+<style>
+.sub-bar{position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto;background:#0b0b0b;color:#fff;border-radius:999px;padding:10px 10px 10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-weight:700;font-size:14px;text-decoration:none;transition:opacity .25s,transform .25s}
+.sub-bar .b{background:#f21d24;border-radius:999px;padding:9px 16px;font-size:13px;white-space:nowrap}
+.sub-bar.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById('sub-bar'), box=document.getElementById('subscribe');
+  if(!bar||!box) return;
+  try{ if(localStorage.getItem('crb-subscribed')) { bar.remove(); return; } }catch(e){}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle('hide', e.isIntersecting); }); }).observe(box);
+  }
+  var f=document.getElementById('sub-form');
+  if(f) f.addEventListener('submit',function(){ setTimeout(function(){
+    var m=document.getElementById('sub-msg');
+    if(m && m.textContent.indexOf('구독 완료')===0){ try{localStorage.setItem('crb-subscribed','1')}catch(e){} bar.remove(); }
+  },2500); });
+})();
+</script>
+</body>
+</html>
